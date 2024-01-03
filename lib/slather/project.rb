@@ -44,8 +44,8 @@ module Slather
   class Project < Xcodeproj::Project
 
     attr_accessor :build_directory, :ignore_list, :ci_service, :coverage_service, :coverage_access_token, :source_directory,
-      :output_directory, :xcodeproj, :show_html, :cdn_assets, :verbose_mode, :input_format, :scheme, :workspace, :binary_file, :binary_basename, :arch, :source_files,
-      :decimals, :llvm_version, :configuration
+      :output_directory, :xcodeproj, :show_html, :cdn_assets, :verbose_mode, :input_format, :scheme, :workspace, :binary_file, :binary_basename, :arch, :include_list,
+      :decimals, :llvm_version, :configuration, :include_list
 
     alias_method :setup_for_coverage, :slather_setup_for_coverage
 
@@ -332,6 +332,7 @@ module Slather
         configure_workspace
         configure_build_directory
         configure_ignore_list
+        configure_include_list
         configure_ci_service
         configure_coverage_access_token
         configure_coverage_service
@@ -378,6 +379,10 @@ module Slather
 
     def configure_ignore_list
       self.ignore_list ||= [(self.class.yml["ignore"] || [])].flatten
+    end
+
+    def configure_include_list
+      self.include_list ||= [(self.class.yml["include"] || [])].flatten
     end
 
     def configure_ci_service

@@ -24,7 +24,7 @@ class CoverageCommand < Clamp::Command
   option ["--build-directory", "-b"], "BUILD_DIRECTORY", "The directory where gcno files will be written to. Defaults to derived data."
   option ["--source-directory"], "SOURCE_DIRECTORY", "The directory where your source files are located."
   option ["--output-directory"], "OUTPUT_DIRECTORY", "The directory where your Cobertura XML report will be written to."
-  option ["--ignore", "-i"], "IGNORE", "ignore files conforming to a path", :multivalued => true
+  option ["--ignore", "-i"], "IGNORE", "Ignore files conforming to a path", :multivalued => true
   option ["--verbose", "-v"], :flag, "Enable verbose mode"
 
   option ["--input-format"], "INPUT_FORMAT", "Input format (gcov, profdata)"
@@ -34,7 +34,7 @@ class CoverageCommand < Clamp::Command
   option ["--binary-file"], "BINARY_FILE", "The binary file against which the coverage will be run", :multivalued => true
   option ["--binary-basename"], "BINARY_BASENAME", "Basename of the file against which the coverage will be run", :multivalued => true
   option ["--arch"], "ARCH", "Architecture to use from universal binaries"
-  option ["--source-files"], "SOURCE_FILES", "A Dir.glob compatible pattern used to limit the lookup to specific source files. Ignored in gcov mode.", :multivalued => true
+  option ["--include"], "INCLUDE", "A Dir.glob compatible pattern used to limit the lookup to specific source files. Ignored in gcov mode.", :multivalued => true
   option ["--decimals"], "DECIMALS", "The amount of decimals to use for % coverage reporting"
   option ["--ymlfile"], "YMLFILE", "Relative path to a file used in place of '.slather.yml'"
 
@@ -56,7 +56,7 @@ class CoverageCommand < Clamp::Command
     setup_binary_file
     setup_binary_basename
     setup_arch
-    setup_source_files
+    setup_include_list
     setup_decimals
 
     project.configure
@@ -173,8 +173,8 @@ class CoverageCommand < Clamp::Command
     project.arch = arch
   end
 
-  def setup_source_files
-    project.source_files = source_files_list if !source_files_list.empty?
+  def setup_include_list
+    project.include_list = include_list if !include_list.empty?
   end
 
   def setup_decimals
