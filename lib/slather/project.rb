@@ -44,8 +44,8 @@ module Slather
   class Project < Xcodeproj::Project
 
     attr_accessor :build_directory, :ignore_list, :ci_service, :coverage_service, :coverage_access_token, :source_directory,
-      :output_directory, :xcodeproj, :show_html, :cdn_assets, :verbose_mode, :input_format, :scheme, :workspace, :binary_file, :binary_basename, :arch, :include_list,
-      :decimals, :llvm_version, :configuration, :include_list
+      :output_directory, :xcodeproj, :show_html, :cdn_assets, :verbose_mode, :input_format, :scheme, :workspace, :binary_file, :binary_basename, :arch, :source_files_list,
+      :decimals, :llvm_version, :configuration
 
     alias_method :setup_for_coverage, :slather_setup_for_coverage
 
@@ -332,7 +332,6 @@ module Slather
         configure_workspace
         configure_build_directory
         configure_ignore_list
-        configure_include_list
         configure_ci_service
         configure_coverage_access_token
         configure_coverage_service
@@ -342,6 +341,7 @@ module Slather
         configure_arch
         configure_binary_file
         configure_decimals
+        configure_source_files_list
 
         self.llvm_version = `xcrun llvm-cov --version`.match(/LLVM version ([\d\.]+)/).captures[0]
       rescue => e
@@ -381,8 +381,9 @@ module Slather
       self.ignore_list ||= [(self.class.yml["ignore"] || [])].flatten
     end
 
-    def configure_include_list
-      self.include_list ||= [(self.class.yml["include"] || [])].flatten
+    def configure_source_files_list
+      self.source_files_list ||= [(self.class.yml["source_files"] || [])].flatten
+      puts self.source_files_list.to_json
     end
 
     def configure_ci_service
@@ -650,6 +651,7 @@ module Slather
     end
 
     def find_source_files
+      puts "Here we are"
       source_files = load_option_array("source_files")
       return if source_files.nil?
 

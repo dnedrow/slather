@@ -140,7 +140,7 @@ module Slather
     end
 
     def supported_file_extensions
-      ["cpp", "mm", "m", "swift"]
+      ["cpp", "mm", "m"]
     end
     private :supported_file_extensions
   end

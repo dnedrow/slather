@@ -80,5 +80,11 @@ module Slather
       end
     end
 
+    def included?
+      project.source_files_list.any? do |include|
+        File.fnmatch(include, source_file_pathname_relative_to_repo_root)
+      end
+    end
+
   end
 end
